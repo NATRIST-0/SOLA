@@ -1,5 +1,5 @@
 """
-SOLA - Plot temporel de la température avec boxplots
+SOLA - Plot temporel de la température & salinité
 """
 
 import pandas as pd

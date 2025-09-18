@@ -48,7 +48,8 @@ def plot_layout_oceano():
             transform=ax.transData, clip_on=False, markersize=8)
 
     fig.subplots_adjust(top=0.855, bottom=0.035, left=0.1, right=1.0)
-    ax.set_title(ax.get_title(), pad=15)
+    if ax.get_title() != '':
+        ax.set_title(ax.get_title(), pad=15)
 
 # --- Lecture des données ---
 file_path = r"C:\Users\GAYRARD\Desktop\MASTER\cours\final\sola\data\Somlit_Septembre_resample.csv"
@@ -84,7 +85,7 @@ cbar = plt.colorbar(contour, label='Température (°C)', ticks=np.arange(np.floo
 
 plt.xlabel('Année')
 plt.ylabel('Profondeur (m)')
-plt.title('Température au cours des années en fonction de la profondeur')
+#plt.title('Température au cours des années en fonction de la profondeur')
 
 plot_layout_oceano()
 
