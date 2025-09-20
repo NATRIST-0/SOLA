@@ -1,5 +1,5 @@
 """
-geo plot to localize Banuyls-sur-Mer
+geo plot to localize Banuyls-sur-Mer 
 """
 
 import matplotlib.pyplot as plt
@@ -7,29 +7,21 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 
 plt.rcParams.update({
-    'font.family': 'Courier New',  # monospace font
+    'font.family': 'Courier New',
     'font.size': 20,
-    'axes.titlesize': 20,
-    'axes.labelsize': 20,
-    'xtick.labelsize': 20,
-    'ytick.labelsize': 20,
-    'legend.fontsize': 20,
-    'figure.titlesize': 20,
 })
 
 # Coordonnées des villes
-banyuls = (3.129, 42.483)   # (lon, lat)
+banyuls = (3.129, 42.483)
 toulouse = (1.444, 43.604)
-sola = (3.145, 42.4883)
+espagne = (2.8, 42.34)
 
 # Création de la figure
 fig = plt.figure(figsize=(6, 10))
 ax = plt.axes(projection=ccrs.PlateCarree())
+ax.set_extent([1.0, 3.5, 42.3, 43.9])
 
-# Définir la zone affichée (zoom sur le sud-ouest de la France)
-ax.set_extent([1.0, 3.5, 42.3, 43.9])  # [lon_min, lon_max, lat_min, lat_max]
-
-# Ajouter les traits géographiques
+# Traits géographiques
 ax.add_feature(cfeature.COASTLINE, linewidth=0.7)
 ax.add_feature(cfeature.BORDERS, linestyle=':')
 ax.add_feature(cfeature.LAND, facecolor='lightgray')
@@ -38,27 +30,39 @@ ax.add_feature(cfeature.LAKES, facecolor='lightblue', alpha=0.5)
 ax.add_feature(cfeature.RIVERS, linewidth=0.5)
 ax.add_feature(cfeature.STATES, linestyle='--', edgecolor='gray')
 
-# Placer les points des deux villes
-ax.plot(banyuls[0], banyuls[1], 'ro', markersize=8)
-ax.plot(toulouse[0], toulouse[1], 'bo', markersize=8)
-ax.plot(sola[0], sola[1], 'go', markersize=8)
+# Points et noms
+ax.plot(*banyuls, 'ro', markersize=8)
+ax.plot(*toulouse, 'bo', markersize=8)
+ax.plot(*espagne, 'yo', markersize=8)
 
-# Ajouter les noms des villes
 ax.text(banyuls[0], banyuls[1]+0.04, "Banyuls-sur-Mer", fontsize=14, ha='center', va='bottom', fontweight='bold')
 ax.text(toulouse[0], toulouse[1]+0.04, "Toulouse", fontsize=14, ha='center', va='bottom', fontweight='bold')
-ax.text(sola[0], sola[1]+0.04, "SOLA", fontsize=14, ha='center', va='bottom', fontweight='bold')
+ax.text(espagne[0], espagne[1]+0.04, "Espagne", fontsize=14, ha='center', va='bottom', fontweight='bold')
 
-# Ajouter le texte "Golfe du Lion"
+# Texte Golfe du Lion
 ax.text(3.1, 42.8, "Golfe\ndu Lion",
         fontsize=14, color='navy', fontstyle='italic', fontweight='bold',
         transform=ccrs.PlateCarree(), alpha=0.7)
 
-# Ajouter une grille
-ax.gridlines(draw_labels=False, linestyle='--', color='gray', alpha=0.5)
-# Supprimer les ticks sur l'axe supérieur (top) et droit (right)
-gl = ax.gridlines(draw_labels=True, linestyle='--', color='gray', alpha=0.5)
+# Grille
+gl = ax.gridlines(draw_labels=True, linestyle='--', color='gray', alpha=0.3)
 gl.top_labels = False
 gl.right_labels = False
 
-# Les ticks apparaissent sur l'axe supérieur et droit car draw_labels=True affiche par défaut les labels sur tous les côtés.
+# -----------------------------
+# AJOUT D'UNE BOUSSOLE (N)
+# -----------------------------
+# Position en coordonnées relatives à l'axe (axes fraction)
+x, y = 0.9, 0.9  # proche du coin supérieur droit
+
+# Trait vertical vers le Nord
+ax.annotate('', xy=(x, y+0.05), xytext=(x, y),
+            xycoords='axes fraction', textcoords='axes fraction',
+            arrowprops=dict(facecolor='red', edgecolor='black', width=2, headwidth=10))
+
+# Lettre "N"
+ax.text(x, y+0.06, 'N', transform=ax.transAxes,
+        ha='center', va='bottom', fontsize=14, fontweight='bold')
+# -----------------------------
+
 plt.show()
