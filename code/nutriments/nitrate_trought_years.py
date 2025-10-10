@@ -26,6 +26,7 @@ plt.rcParams.update({
 def plot_layout_oceano():
     fig = plt.gcf()
     ax = plt.gca()
+    ax.set_box_aspect(1)
 
     ax.invert_yaxis()
     ax.xaxis.set_ticks_position('top')
@@ -53,7 +54,7 @@ def plot_layout_oceano():
     ax.set_title(ax.get_title(), pad=15)
 
 # --- Lecture des données ---
-file_path = r"C:\Users\GAYRARD\Desktop\MASTER\cours\final\sola\data\Somlit_Septembre.csv"
+file_path = r"C:\Users\GAYRARD\Documents\GitHub\SOLA\data\Somlit_Septembre_hydro_resampled.csv"
 data = pd.read_csv(file_path, sep=';', encoding='latin-1')
 
 # Conversion de la colonne de dates
@@ -72,14 +73,8 @@ plt.figure(figsize=(10, 10))
 
 # Création de la triangulation
 x = data['ANNEE']
-y = data['PROFONDEUR m']
-F = data['FLUORESCENCE']
-# Conversion de la fluorescence en concentration de chlorophylle a (µg/l)
-# Convertir d'abord les coefs a et b concentrations d'eau de mer (ici c'est en acétone)
-# Puis utiliser les facteurs a et b (eau de mer) pour convertir la fluorescence en [chl a]
-a = 1.87618124172746
-b = 0.967679379444093
-z = (((F - b) / a) * 0.006) / 0.6
+y = data['PROF_NUM m']
+z = data['CHLA µg/l']
 
 triang = tri.Triangulation(x, y)
 
@@ -88,11 +83,10 @@ contour = plt.tricontourf(triang, z, cmap=cmap, levels=100)
 
 # Points par-dessus
 plt.scatter(x, y, c=z, cmap=cmap, edgecolors='black', linewidths=0.5, s=40, alpha=0.3)
-cbar = plt.colorbar(contour, label='Concentration de chlorophylle a (µg/l)')
+cbar = plt.colorbar(contour, label='Concentration de NO$_3^{\,-}$ (µg/l)')
 
 plt.xlabel('Année')
 plt.ylabel('Profondeur (m)')
-plt.title('Concentration de chlorophylle a au cours des années en fonction de la profondeur')
 
 plot_layout_oceano()
 
