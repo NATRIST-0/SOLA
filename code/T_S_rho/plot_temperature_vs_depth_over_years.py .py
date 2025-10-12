@@ -52,7 +52,7 @@ def plot_layout_oceano():
         ax.set_title(ax.get_title(), pad=15)
 
 # --- Lecture des données ---
-file_path = r"C:\Users\GAYRARD\Desktop\MASTER\cours\final\sola\data\Somlit_Septembre_resample.csv"
+file_path = r"C:\Users\GAYRARD\Documents\GitHub\SOLA\data\Somlit_Septembre_ctd_resampled.csv"
 data = pd.read_csv(file_path, sep=';', encoding='latin-1')
 
 # Conversion de la colonne de dates

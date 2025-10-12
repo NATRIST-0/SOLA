@@ -74,7 +74,7 @@ plt.figure(figsize=(10, 10))
 # Création de la triangulation
 x = data['ANNEE']
 y = data['PROF_NUM m']
-z = data['CHLA µg/l']
+z = data['NO3 µmol/l']
 
 triang = tri.Triangulation(x, y)
 
@@ -83,7 +83,7 @@ contour = plt.tricontourf(triang, z, cmap=cmap, levels=100)
 
 # Points par-dessus
 plt.scatter(x, y, c=z, cmap=cmap, edgecolors='black', linewidths=0.5, s=40, alpha=0.3)
-cbar = plt.colorbar(contour, label='Concentration de NO$_3^{\,-}$ (µg/l)')
+cbar = plt.colorbar(contour, label='Concentration de NO$_3^{\,-}$ (µmol/l)')
 
 plt.xlabel('Année')
 plt.ylabel('Profondeur (m)')
